@@ -28,7 +28,7 @@ This package is [available on NuGet Gallery](https://www.nuget.org/packages/Thro
 dotnet package add ThrottleDebounce
 ```
 
-It targets [.NET Standard 2.0](https://learn.microsoft.com/en-us/dotnet/standard/net-standard?tabs=net-standard-2-0) and .NET Framework 4.5.2, so it should be compatible with many runtimes.
+It targets [.NET Standard 2.0](https://learn.microsoft.com/dotnet/standard/net-standard?tabs=net-standard-2-0), .NET Framework 4.5.2, and .NET Core 3.1, so it should be compatible with many runtimes.
 
 ### Upgrades
 [Major version upgrades introduce breaking changes.](https://github.com/Aldaviva/ThrottleDebounce/wiki/Breaking-changes-in-major-version-upgrades)

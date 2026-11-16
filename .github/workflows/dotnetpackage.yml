@@ -16,11 +16,14 @@ jobs:
     - name: Unfuck Git
       run: git config set --global core.autocrlf false
 
+    - name: Standardize editorconfig
+      run: curl https://raw.githubusercontent.com/Aldaviva/.github/refs/heads/master/.editorconfig -o ../.editorconfig
+
     - name: Clone
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7.0.1
 
     - name: Initialize test reporting
-      uses: testspace-com/setup-testspace@5fc620521eddeba83c1c0dd58f5a524adf474c93
+      uses: testspace-com/setup-testspace@v1.0.8
       with:
         domain: ${{ github.repository_owner }}
 
@@ -44,7 +47,7 @@ jobs:
       run: testspace Tests/TestResults/*.xml
 
     - name: Upload coverage
-      uses: coverallsapp/github-action@648a8eb78e6d50909eff900e4ec85cab4524a45b
+      uses: coverallsapp/github-action@v2.3.6
       with:
         github-token: ${{ secrets.GITHUB_TOKEN }}
         files: Tests/TestResults/coverage.info
@@ -54,7 +57,7 @@ jobs:
       run: exit $env:TEST_EXIT_CODE
 
     - name: Upload package
-      uses: actions/upload-artifact@v7
+      uses: actions/upload-artifact@v7.0.2
       with:
         name: ${{ env.ProjectName }}.nupkg
         path: ${{ env.ProjectName }}/bin/Release/*.*nupkg
